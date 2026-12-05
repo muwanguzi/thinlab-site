@@ -53,74 +53,47 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Any static host works (Netlify, GitHub Pages, Cloudflare Pages, S3, nginx) —
-no build step.
+### GitHub Pages (production)
 
-### Docker (Contabo server — 31.187.74.14)
+Hosted on GitHub Pages via GitHub Actions. Every push to `main` triggers
+`.github/workflows/deploy.yml` which deploys the site automatically.
 
-Two containers via `docker-compose.yml`, files in `/opt/thinlab`:
+Live at: `https://thinlab.ug/` (once DNS is configured)
+Fallback: `https://muwanguzi.github.io/thinlab-site/`
 
-- **web** — `Dockerfile` builds `nginx:alpine` serving these files with
-  `nginx.conf` (hash-routing fallback, gzip, cache + security headers).
-  Internal only (`expose: 80`).
-- **caddy** — `caddy:2-alpine` reverse proxy on ports 80/443. Terminates
-  TLS with automatic Let's Encrypt certs (see `Caddyfile`), proxies to
-  `web`. Certs persist in the `caddy_data` volume.
-
-Reachable now:
-
-- `http://31.187.74.14/` — always (plain HTTP, no cert needed)
-- `https://thinlab.ug/` — as soon as DNS points at the server (below)
-- `www.thinlab.ug` → 301 to `https://thinlab.ug`
-
-Redeploy after changing the site:
+Redeploy: just push to `main`.
 
 ```bash
-# from this directory, on your machine
-rsync -az --delete -e ssh ./ root@31.187.74.14:/opt/thinlab/
-ssh root@31.187.74.14 'cd /opt/thinlab && docker compose up -d --build --force-recreate'
+git add -A && git commit -m "update site" && git push
 ```
 
-`--force-recreate` matters: `Caddyfile` is bind-mounted as a **single file**,
-and rsync replaces it atomically (new inode), so a running Caddy keeps reading
-the old one — `caddy reload` and `restart` don't help, only recreating the
-container re-attaches the mount.
+### DNS — at the registrar (registry.co.ug)
 
-Ops on the server: `docker compose ps`, `docker compose logs -f caddy`.
+Set these records in the registry.co.ug DNS panel for `thinlab.ug`:
 
-### Other apps behind this Caddy
+| Type  | Name / Host | Value                      | TTL  |
+|-------|-------------|----------------------------|------|
+| A     | `@`         | `185.199.108.153`          | 3600 |
+| A     | `@`         | `185.199.109.153`          | 3600 |
+| A     | `@`         | `185.199.110.153`          | 3600 |
+| A     | `@`         | `185.199.111.153`          | 3600 |
+| CNAME | `www`       | `muwanguzi.github.io`      | 3600 |
 
-The `caddy` service also joins an external docker network called `edge`
-(`docker network create edge` once). Any other app whose container is on
-`edge` can be published by adding a block to `Caddyfile` that
-`reverse_proxy`es to it by container name.
+Once DNS propagates, GitHub automatically provisions a TLS certificate.
+Then enable HTTPS enforcement in the repo's Pages settings.
 
-- **`franjah.thinlab.ug`** → Franjah POS. Its stack lives in
-  `/opt/franjah-pos` (separate compose project: `postgres` + `api` +
-  `franjah-web`); `franjah-web` is on `edge`, and `Caddyfile` proxies
-  `franjah.thinlab.ug` → `franjah-web:80`. Deploy/runbook for that app:
-  `/opt/franjah-pos/deploy/thinlab/`.
-
-### DNS — done at the registrar (registry.co.ug), not on the server
-
-`thinlab.ug` must resolve to `31.187.74.14`. In the registry.co.ug panel
-for the domain, using its DNS hosting, add:
-
-| Type | Name / Host | Value          | TTL  |
-|------|-------------|----------------|------|
-| A    | `@`         | `31.187.74.14` | 3600 |
-| A    | `www`       | `31.187.74.14` | 3600 |
-
-(If the panel wants a full name instead of `@`, use `thinlab.ug`.)
-
-Once `dig thinlab.ug` returns `31.187.74.14`, Caddy issues the TLS cert
-automatically within ~1 minute — nothing more to do on the server. Check
-with:
+Verify with:
 
 ```bash
 dig +short thinlab.ug
 curl -sSI https://thinlab.ug/ | head -1
 ```
+
+### Docker (legacy — Contabo server 31.187.74.14)
+
+Docker deployment files (`Dockerfile`, `docker-compose.yml`, `Caddyfile`,
+`nginx.conf`) are kept in the repo for reference. The Contabo server also
+hosted `franjah.thinlab.ug` via the shared `edge` docker network.
 
 ## Notes
 
