@@ -1,0 +1,31 @@
+{
+	email muwanguzifrancis1@gmail.com
+}
+
+# Apex domain — the Thinlab marketing site.
+# Use the explicit container name (not the "web" service alias): Caddy is also
+# on the shared `edge` network where another stack's "web" service lives, so a
+# bare "web" is ambiguous.
+thinlab.ug {
+	reverse_proxy thinlab-site:80
+	encode zstd gzip
+}
+
+# www -> apex redirect (also gets its own cert).
+www.thinlab.ug {
+	redir https://thinlab.ug{uri} permanent
+}
+
+# Franjah POS — separate app stack (/opt/franjah-pos), reachable over the shared
+# `edge` docker network. The franjah-web container serves the SPA and proxies
+# its own /api/ to the api container.
+franjah.thinlab.ug {
+	reverse_proxy franjah-web:80
+	encode zstd gzip
+}
+
+# Raw IP over plain HTTP — the marketing site, as a fallback.
+http://31.187.74.14 {
+	reverse_proxy thinlab-site:80
+	encode zstd gzip
+}

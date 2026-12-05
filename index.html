@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinlab &mdash; Narrow the Digital Divide</title>
+<meta name="description" content="Thinlab builds ChungaBox, a control hub that turns one computer into a full, collaborative classroom lab.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="Thinlab &mdash; A whole computer lab, built around one computer">
+<meta property="og:description" content="ChungaBox turns one computer, one projector and wireless keyboard-and-mouse pairs into a full, collaborative classroom lab.">
+<meta property="og:image" content="assets/chungabox-hub.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e8800c' stroke-linecap='round'%3E%3Cpath d='M16.8 27.4a10.6 10.6 0 1 1 8.2 3.9' stroke-width='5.3'/%3E%3Cpath d='M15.2 33.2 29 27.4M17.5 38 30 32.6M19.8 42.8 28.8 39' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/chungabox-hub.jpg">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  (function () {
+    document.documentElement.classList.add("js");
+    try {
+      var stored = localStorage.getItem("thinlab-theme");
+      document.documentElement.setAttribute("data-theme", stored === "dark" ? "dark" : "light");
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- icon sprite, referenced throughout -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+  </defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-projector" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="9" rx="2"/><circle cx="16" cy="12.5" r="2.5"/><path d="M6 12.5h4M5 17v2M19 17v2"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6l-.4.4a6 6 0 0 1-7.9.6L6 22.3a2.1 2.1 0 0 1-3-3l7.7-7.7a6 6 0 0 1 .6-7.9l.4-.4 2.3 2.3a4 4 0 0 0 .7 0Z"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m7 22 3-7 3 3v4M10 15l1-6 4 3 3 1M11 9 7 11v3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0Z"/><path d="M12 17v5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9 2 12l3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0ZM19 7l-3 7a3.5 3.5 0 0 0 6 0Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7 .9L21 7.3M2 7l3-3 4.5 4.5M21 12l-3 3M3 11l7 7"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="topnav" id="topnav">
+  <nav class="topnav-inner" aria-label="Primary">
+    <a href="#home" class="brand" data-nav="home" aria-label="Thinlab home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.8 27.4a10.6 10.6 0 1 1 8.2 3.9" stroke="#e8800c" stroke-width="5.3" stroke-linecap="round"/>
+          <path d="M15.2 33.2 29 27.4M17.5 38 30 32.6M19.8 42.8 28.8 39" stroke="#e8800c" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-word">thin<em>lab</em></span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#chungabox" data-nav="chungabox">ChungaBox</a>
+      <a href="#why" data-nav="why">Why Thinlab</a>
+      <a href="#contact" data-nav="contact" class="nav-cta">Request a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="nav-tools">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        </svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="page" id="page-home" data-page="home">
+
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-copy" data-reveal>
+      <p class="badge"><span class="badge-dot"></span>Kampala, Uganda &middot; ICT education hardware</p>
+      <h1 class="display">A whole computer&nbsp;lab, built around <span class="grad-text">one&nbsp;computer.</span></h1>
+      <p class="lede">ChungaBox is Thinlab&rsquo;s control hub for shared-computer classrooms &mdash; one CPU, one projector, and a set of wireless keyboard-and-mouse pairs so every student gets hands-on turns, without a room full of machines to buy and maintain.</p>
+      <div class="cta-row">
+        <a href="#chungabox" class="btn btn-primary" data-nav="chungabox">See how it works <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#contact" class="btn btn-ghost" data-nav="contact">Request a demo</a>
+      </div>
+      <ul class="hero-checks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No room full of PCs</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Wireless keyboard + mouse pairs</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>One-click instructor control</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" data-reveal>
+      <div class="tilt" id="heroTilt">
+        <figure class="product-frame">
+          <img src="assets/chungabox-hub.jpg" width="1400" height="630" alt="The ChungaBox device, a compact black control hub with the Thinlab logo, sitting on a desk." loading="eager" decoding="async" fetchpriority="high">
+        </figure>
+
+        <div class="float-chip" aria-hidden="true">
+          <span class="float-chip-k">1&nbsp;&rarr;&nbsp;&infin;</span>
+          <span class="float-chip-v">one CPU drives every seat in the room</span>
+        </div>
+
+        <div class="console" id="console" aria-hidden="true">
+          <div class="console-head">
+            <span class="live-dot"></span>
+            <span>Instructor console</span>
+            <span class="console-tag">ChungaBox</span>
+          </div>
+          <ul class="console-list">
+            <li class="is-live"><span class="seat">S1</span><span class="seat-name">Student 1</span><span class="switch"></span></li>
+            <li><span class="seat">S2</span><span class="seat-name">Student 2</span><span class="switch"></span></li>
+            <li><span class="seat">S3</span><span class="seat-name">Student 3</span><span class="switch"></span></li>
+            <li><span class="seat">S4</span><span class="seat-name">Student 4</span><span class="switch"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-label="ChungaBox benefits">
+    <div class="marquee-track">
+      <ul class="marquee-group">
+        <li>Low acquisition cost</li>
+        <li>Portable, fast to set up</li>
+        <li>Low power draw</li>
+        <li>Collaborative by design</li>
+        <li>Higher retention &amp; engagement</li>
+        <li>Fewer breakdowns to manage</li>
+      </ul>
+      <ul class="marquee-group" aria-hidden="true">
+        <li>Low acquisition cost</li>
+        <li>Portable, fast to set up</li>
+        <li>Low power draw</li>
+        <li>Collaborative by design</li>
+        <li>Higher retention &amp; engagement</li>
+        <li>Fewer breakdowns to manage</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="band" data-reveal>
+    <div class="bento-stats">
+      <div class="bento-card stat-hero spot">
+        <span class="stat-num" data-count="700000" data-suffix="+">700,000+</span>
+        <span class="stat-label">young Ugandans enter the labour market every year with too few digital-skills opportunities waiting for them<sup>2</sup></span>
+        <svg class="stat-spark" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C40 66 60 58 90 52 S150 40 180 30 S250 14 300 6"/></svg>
+      </div>
+      <div class="bento-card stat-accent spot">
+        <span class="stat-num" data-count="85" data-suffix="%+">85%+</span>
+        <span class="stat-label">reduction in acquisition, operating and maintenance cost versus a traditional lab or N-Computing setup<sup>1</sup></span>
+      </div>
+      <div class="bento-card spot">
+        <span class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span>
+        <span class="stat-num">2</span>
+        <span class="stat-label">devices plug into mains power &mdash; the CPU and ChungaBox &mdash; instead of a roomful of monitors</span>
+      </div>
+      <div class="bento-card spot">
+        <span class="stat-icon"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></span>
+        <span class="stat-num">1</span>
+        <span class="stat-label">shared screen keeps every student&rsquo;s attention on the lesson, not their own monitor</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">The problem</p>
+      <h2 class="h2">Computer labs in low-cost schools were never built to scale.</h2>
+    </div>
+    <div class="bento-problem">
+      <article class="feature-card spot">
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+        <h3>Too few working machines</h3>
+        <p>Limited finances mean most learners never get to touch and feel a real device, let alone practise a concept on one themselves.</p>
+      </article>
+      <article class="feature-card spot">
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+        <h3>Donated, obsolete hardware</h3>
+        <p>Computers arrive second-hand and already old. Breakdowns are frequent, routine maintenance is rare, and the repairs that do happen are often done by unqualified hands.</p>
+      </article>
+      <article class="feature-card spot">
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-walk"/></svg></span>
+        <h3>An instructor who never sits down</h3>
+        <p>In a traditional lab, the teacher walks the room constantly to reach every workstation &mdash; wasting time, wearing them out, and compromising the quality of what gets taught.</p>
+      </article>
+      <article class="feature-card spot">
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></span>
+        <h3>Attention split across the room</h3>
+        <p>Every workstation runs its own screen, every screen pulls its own power, and every student faces their own monitor instead of the lesson at the front.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="dark-panel">
+      <div class="band-head">
+        <p class="eyebrow">The Thinlab concept</p>
+        <h2 class="h2">One CPU. One ChungaBox. One projector. A full working lab.</h2>
+      </div>
+      <div class="equation" aria-hidden="true">
+        <div class="eq-item"><span class="eq-icon"><svg class="i"><use href="#i-cpu"/></svg></span><span>One CPU</span></div>
+        <span class="eq-op">+</span>
+        <div class="eq-item"><span class="eq-icon"><svg class="i"><use href="#i-box"/></svg></span><span>ChungaBox</span></div>
+        <span class="eq-op">+</span>
+        <div class="eq-item"><span class="eq-icon"><svg class="i"><use href="#i-projector"/></svg></span><span>Projector</span></div>
+        <span class="eq-op">=</span>
+        <div class="eq-item eq-result"><span class="eq-icon"><svg class="i"><use href="#i-users"/></svg></span><span>A full lab</span></div>
+      </div>
+      <p class="band-lede">ChungaBox turns a single computer into a shared, hands-on workstation. Wireless keyboard-and-mouse pairs let students act on the same screen, one at a time, while an LCD projector keeps the whole class looking at one point. The instructor grants and revokes each pair&rsquo;s access with a single click &mdash; no scrambling for a free keyboard, no one left watching over a shoulder.</p>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-cta">
+      <div class="cta-grid" aria-hidden="true"></div>
+      <h2 class="h2">Ready to bring ChungaBox into your classroom?</h2>
+      <p>See it running in your own room. Schools, ICT training centres and digital-skilling projects also get asset financing and our technician network through Thinlab.</p>
+      <a href="#contact" class="btn btn-light" data-nav="contact">Request a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ CHUNGABOX ============ -->
+<section class="page" id="page-chungabox" data-page="chungabox">
+
+  <header class="page-hero">
+    <div class="page-hero-bg" aria-hidden="true"></div>
+    <p class="badge"><span class="badge-dot"></span>The product</p>
+    <h1 class="display display-sm">Chunga<span class="grad-text">Box</span></h1>
+    <p class="lede">One control hub. A full room of learners.</p>
+  </header>
+
+  <section class="band band-gallery" data-reveal>
+    <div class="gallery">
+      <figure class="product-frame gallery-main">
+        <img src="assets/chungabox-laptop.jpg" width="1400" height="630" alt="ChungaBox connected by USB to a laptop on a desk, ready to power a shared classroom workstation." decoding="async">
+        <figcaption>On the bench &mdash; a single USB connection to the host computer</figcaption>
+      </figure>
+      <figure class="product-frame gallery-side">
+        <img src="assets/chungabox-angle.jpg" width="1000" height="786" alt="Top view of the ChungaBox enclosure with the Thinlab logo." loading="lazy" decoding="async">
+        <figcaption>Compact, desk-friendly enclosure</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">How the lab environment works</p>
+      <h2 class="h2">Three components. One collaborative room.</h2>
+    </div>
+
+    <div class="diagram-wrap" role="img" aria-label="Diagram: one CPU connects to an LCD projector for the shared display, and to the ChungaBox hub, which connects to multiple wireless keyboard and mouse pairs, one per student, with the instructor controlling each pair.">
+      <svg viewBox="0 0 905 350" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+        <g class="dgm-links" stroke-width="2" fill="none">
+          <path d="M280 130 H180" />
+          <path d="M380 130 H440" />
+          <path d="M540 130 H570 V45 H600" />
+          <path d="M540 130 H570 V125 H600" />
+          <path d="M540 130 H570 V215 H600" />
+          <path d="M540 130 H570 V305 H600" />
+        </g>
+        <g class="dgm-node dgm-projector">
+          <rect x="40" y="100" width="140" height="60" rx="12"/>
+          <text x="110" y="125">LCD</text>
+          <text x="110" y="144">Projector</text>
+        </g>
+        <g class="dgm-node dgm-cpu">
+          <rect x="280" y="100" width="100" height="60" rx="12"/>
+          <text x="330" y="135">CPU</text>
+        </g>
+        <g class="dgm-node dgm-hub">
+          <rect x="440" y="100" width="100" height="60" rx="12"/>
+          <text x="490" y="125">Chunga&#173;Box</text>
+          <text x="490" y="144" class="dgm-sub">hub</text>
+        </g>
+        <g class="dgm-node dgm-student dgm-live">
+          <rect x="600" y="20" width="285" height="50" rx="12"/>
+          <text x="622" y="50">Keyboard + mouse &mdash; Student 1</text>
+          <circle cx="866" cy="45" r="5" class="dgm-dot"/>
+        </g>
+        <g class="dgm-node dgm-student">
+          <rect x="600" y="100" width="285" height="50" rx="12"/>
+          <text x="622" y="130">Keyboard + mouse &mdash; Student 2</text>
+        </g>
+        <g class="dgm-node dgm-student">
+          <rect x="600" y="190" width="285" height="50" rx="12"/>
+          <text x="622" y="220">Keyboard + mouse &mdash; Student 3</text>
+        </g>
+        <g class="dgm-node dgm-student dgm-student-more">
+          <rect x="600" y="280" width="285" height="50" rx="12"/>
+          <text x="622" y="310">&hellip; up to a full class, one at a time</text>
+        </g>
+        <text x="110" y="80" class="dgm-caption">Shared display</text>
+        <text x="330" y="80" class="dgm-caption">Runs the lesson</text>
+        <text x="490" y="195" class="dgm-caption">Instructor controls</text>
+        <text x="490" y="211" class="dgm-caption">access</text>
+      </svg>
+    </div>
+
+    <div class="explain-grid">
+      <article class="feature-card spot">
+        <span class="feature-num">01</span>
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-projector"/></svg></span>
+        <h3>One shared display</h3>
+        <p>The projector puts every student&rsquo;s eyes on the same crisp, room-sized image instead of a private monitor &mdash; the single biggest fix for a distracted class.</p>
+      </article>
+      <article class="feature-card spot">
+        <span class="feature-num">02</span>
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+        <h3>One CPU, fully shared</h3>
+        <p>A single computer runs the lesson. There is no fleet of workstations to individually configure, patch, or repair when something breaks.</p>
+      </article>
+      <article class="feature-card spot">
+        <span class="feature-num">03</span>
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+        <h3>ChungaBox arbitrates access</h3>
+        <p>Every student gets a wireless keyboard-and-mouse pair wired into ChungaBox. The instructor discretely activates and deactivates each pair with a click, so control passes around the room without anyone touching the host machine.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">Inside ChungaBox</p>
+      <h2 class="h2">A purpose-built, port-managed hub</h2>
+      <p class="band-lede">ChungaBox is built around a multi-port USB hub architecture with its own microcontroller, so the instructor &mdash; not the operating system &mdash; decides which keyboard and mouse pair is live at any moment.</p>
+    </div>
+
+    <div class="diagram-wrap" role="img" aria-label="Architecture diagram: an MCU sits between the upstream USB connection to the host PC and two 7-port USB hub controllers, alongside port power switching circuits and overcurrent detection circuits that guard every downstream port.">
+      <svg viewBox="0 0 900 260" class="diagram-svg arch-svg" xmlns="http://www.w3.org/2000/svg">
+        <g class="dgm-links" stroke-width="2" fill="none">
+          <path d="M120 80 H210"/>
+          <path d="M120 140 H210"/>
+          <path d="M120 200 H210"/>
+          <path d="M300 80 H400"/>
+          <path d="M300 200 H400"/>
+          <path d="M560 80 H660"/>
+          <path d="M560 200 H660"/>
+          <path d="M300 140 H660" class="dgm-dashed"/>
+        </g>
+        <g class="dgm-node dgm-io">
+          <rect x="20" y="55" width="100" height="50" rx="10"/>
+          <text x="70" y="85">Host PC (USB)</text>
+        </g>
+        <g class="dgm-node dgm-io">
+          <rect x="20" y="115" width="100" height="50" rx="10"/>
+          <text x="70" y="145">DC power</text>
+        </g>
+        <g class="dgm-node dgm-io">
+          <rect x="20" y="175" width="100" height="50" rx="10"/>
+          <text x="70" y="200">Programming</text>
+          <text x="70" y="216" class="dgm-sub">I2C / serial</text>
+        </g>
+        <g class="dgm-node dgm-mcu">
+          <rect x="210" y="60" width="90" height="160" rx="12"/>
+          <text x="255" y="145">MCU</text>
+        </g>
+        <g class="dgm-node dgm-hub">
+          <rect x="400" y="55" width="160" height="50" rx="10"/>
+          <text x="480" y="85">USB hub &mdash; 7 ports</text>
+        </g>
+        <g class="dgm-node dgm-hub">
+          <rect x="400" y="175" width="160" height="50" rx="10"/>
+          <text x="480" y="205">USB hub &mdash; 7 ports</text>
+        </g>
+        <g class="dgm-node dgm-guard">
+          <rect x="660" y="55" width="200" height="50" rx="10"/>
+          <text x="760" y="78">Port power switching</text>
+          <text x="760" y="94" class="dgm-sub">per-port enable / disable</text>
+        </g>
+        <g class="dgm-node dgm-guard">
+          <rect x="660" y="175" width="200" height="50" rx="10"/>
+          <text x="760" y="198">Overcurrent detection</text>
+          <text x="760" y="214" class="dgm-sub">trips the port, reports it</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-card spot">
+        <span class="spec-num" data-count="14">14</span>
+        <span class="spec-label">downstream USB ports across two 7-port hub controllers</span>
+      </div>
+      <div class="spec-card spot">
+        <span class="spec-num">1</span>
+        <span class="spec-label">upstream USB link to the host CPU, plus a dedicated DC power input</span>
+      </div>
+      <div class="spec-card spot">
+        <span class="spec-num">&le;3</span>
+        <span class="spec-label">ports the firmware keeps active at once, so power draw stays predictable</span>
+      </div>
+      <div class="spec-card spot">
+        <span class="spec-num">I&sup2;C</span>
+        <span class="spec-label">/ serial programming interface for host-side control and diagnostics</span>
+      </div>
+    </div>
+    <p class="fineprint">Simplified from Thinlab&rsquo;s ChungaBox engineering drawings &mdash; port count and control logic reflect the current design.</p>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">The comparison</p>
+      <h2 class="h2">Thinlab vs. popular lab setups</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Metric</th>
+            <th scope="col" class="col-highlight">Thinlab <span>ChungaBox</span></th>
+            <th scope="col">N-Computing</th>
+            <th scope="col">Traditional lab</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Computers required</th><td class="col-highlight"><span class="v v-good">One</span></td><td><span class="v v-mid">Varies</span></td><td><span class="v v-mid">Varies</span></td></tr>
+          <tr><th scope="row">Portable</th><td class="col-highlight"><span class="v v-good">Yes</span></td><td><span class="v v-bad">No</span></td><td><span class="v v-bad">No</span></td></tr>
+          <tr><th scope="row">Easy to set up &amp; configure</th><td class="col-highlight"><span class="v v-good">Yes</span></td><td><span class="v v-bad">No</span></td><td><span class="v v-good">Yes</span></td></tr>
+          <tr><th scope="row">Instructor movement</th><td class="col-highlight"><span class="v v-good">Infrequent</span></td><td><span class="v v-bad">Very frequent</span></td><td><span class="v v-bad">Very frequent</span></td></tr>
+          <tr><th scope="row">Acquisition cost</th><td class="col-highlight"><span class="v v-good">Very low</span></td><td><span class="v v-bad">High</span></td><td><span class="v v-bad">Very high</span></td></tr>
+          <tr><th scope="row">Power consumed</th><td class="col-highlight"><span class="v v-good">Very low</span></td><td><span class="v v-bad">High</span></td><td><span class="v v-bad">Very high</span></td></tr>
+          <tr><th scope="row">Maintenance cost</th><td class="col-highlight"><span class="v v-good">Very low</span></td><td><span class="v v-mid">Low</span></td><td><span class="v v-bad">Very high</span></td></tr>
+          <tr><th scope="row">Collaborative learning</th><td class="col-highlight"><span class="v v-good">Natural</span></td><td><span class="v v-bad">Limited</span></td><td><span class="v v-bad">Limited</span></td></tr>
+          <tr><th scope="row">Student retention</th><td class="col-highlight"><span class="v v-good">Very high</span></td><td><span class="v v-mid">Moderate</span></td><td><span class="v v-mid">Moderate</span></td></tr>
+          <tr><th scope="row">Student engagement</th><td class="col-highlight"><span class="v v-good">Very high</span></td><td><span class="v v-mid">Moderate</span></td><td><span class="v v-mid">Moderate</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">What it unlocks</p>
+      <h2 class="h2">Key differentiators</h2>
+    </div>
+    <div class="chip-grid">
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-walk"/></svg>No frequent instructor movement</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg>Strictly one computer per class</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg>Portable, easy installation</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Less power consumption</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>Equal device-access opportunity</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Collaborative learning environment</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg>Continuous learner engagement</div>
+      <div class="chip"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Unidirectional learner attention</div>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-cta">
+      <div class="cta-grid" aria-hidden="true"></div>
+      <h2 class="h2">See ChungaBox running in your own lab.</h2>
+      <p>We&rsquo;ll walk your team through setup, financing and technician support.</p>
+      <a href="#contact" class="btn btn-light" data-nav="contact">Request a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ WHY THINLAB ============ -->
+<section class="page" id="page-why" data-page="why">
+
+  <header class="page-hero">
+    <div class="page-hero-bg" aria-hidden="true"></div>
+    <p class="badge"><span class="badge-dot"></span>Why Thinlab</p>
+    <h1 class="display display-sm">Narrowing the digital divide, <span class="grad-text">one classroom at a time.</span></h1>
+  </header>
+
+  <section class="band" data-reveal>
+    <div class="motivation-grid">
+      <div class="motivation-copy">
+        <h2 class="h2">Our motivation</h2>
+        <p>According to DFID Uganda&rsquo;s 2018 country profile, over 700,000 young people enter Uganda&rsquo;s labour market every year, with too few opportunities waiting for them. At the same time, the International Telecommunication Union projects tens of millions of new jobs worldwide that will call for advanced digital skills in the years ahead.</p>
+        <p>ICT can level the playing field for marginalised individuals and communities &mdash; but only for those who can cross the technology divide. For everyone else, it becomes one more way to fall further behind. Like the Government of Uganda, we believe computer education in schools is where that foundation gets built. The problem is cost: quality, equitable computer labs are simply too expensive for most schools to acquire, run and maintain.</p>
+      </div>
+      <div class="motivation-card">
+        <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+        <h3>Thinlab &amp; ChungaBox</h3>
+        <p>Thinlab champions a blend of low- and high-tech approaches to sustainable computer education. ChungaBox, our brainchild product, makes a low-cost lab setup possible &mdash; giving every student equitable, hands-on access inside one collaborative classroom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">Where we focus</p>
+      <h2 class="h2">Who ChungaBox serves</h2>
+      <p class="band-lede">Our lead market is urban and semi-urban private secondary schools, with room to grow across the rest of Uganda&rsquo;s ICT-education landscape.</p>
+    </div>
+    <ol class="rank-list">
+      <li><span class="rank-num">1</span><div><strong>Private secondary schools</strong><p>Our primary target &mdash; fast to adopt cost-saving solutions that protect quality while protecting margins.</p></div><span class="rank-tag">Primary</span><span class="rank-bar" style="--w:100%"></span></li>
+      <li><span class="rank-num">2</span><div><strong>Private primary schools</strong><p>Early digital literacy for younger learners, without a full lab budget.</p></div><span class="rank-bar" style="--w:70%"></span></li>
+      <li><span class="rank-num">3</span><div><strong>Public secondary schools</strong><p>Government-run schools working within tighter procurement budgets.</p></div><span class="rank-bar" style="--w:55%"></span></li>
+      <li><span class="rank-num">4</span><div><strong>Higher institutions</strong><p>Colleges and vocational institutes running practical ICT modules.</p></div><span class="rank-bar" style="--w:45%"></span></li>
+      <li><span class="rank-num">5</span><div><strong>Business &amp; ICT training</strong><p>Independent trainers and centres delivering short, practical courses.</p></div><span class="rank-bar" style="--w:35%"></span></li>
+    </ol>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">How membership works</p>
+      <h2 class="h2">Three steps to a well-stocked lab</h2>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-num">01</span>
+        <h3>Become a member</h3>
+        <p>Any school, ICT training centre or digital-skilling project can register with Thinlab.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">02</span>
+        <h3>Access our services</h3>
+        <p>Registered members can apply for asset financing and reach our network of professional computer technicians.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">03</span>
+        <h3>Grow your lab</h3>
+        <p>Acquire a well-stocked computer lab and keep it running sustainably, year after year.</p>
+      </article>
+    </div>
+    <div class="pill-grid">
+      <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Asset financing for computer devices</span>
+      <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Professional computer technicians</span>
+      <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Hire-purchase support</span>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-head">
+      <p class="eyebrow">The people</p>
+      <h2 class="h2">Meet the team</h2>
+    </div>
+    <div class="team-grid">
+      <article class="team-card spot">
+        <span class="team-avatar">PE</span>
+        <h3>Pinyi Othieno Eria</h3>
+        <p class="team-role">Team Lead</p>
+        <p class="team-focus">Computer Engineer</p>
+      </article>
+      <article class="team-card spot">
+        <span class="team-avatar">FM</span>
+        <h3>Francis Muwanguzi</h3>
+        <p class="team-role">Tech Lead</p>
+        <p class="team-focus">Engineering &amp; product architecture</p>
+      </article>
+      <article class="team-card spot">
+        <span class="team-avatar">CK</span>
+        <h3>Charles Kalungi</h3>
+        <p class="team-role">Developer</p>
+        <p class="team-focus">Firmware &amp; software</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="band-cta">
+      <div class="cta-grid" aria-hidden="true"></div>
+      <h2 class="h2">Join us in narrowing the divide.</h2>
+      <p>Whether you run a school, a training centre or want to partner with Thinlab &mdash; we&rsquo;d like to hear from you.</p>
+      <a href="#contact" class="btn btn-light" data-nav="contact">Request a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="page-contact" data-page="contact">
+
+  <header class="page-hero">
+    <div class="page-hero-bg" aria-hidden="true"></div>
+    <p class="badge"><span class="badge-dot"></span>Get started</p>
+    <h1 class="display display-sm">Request a <span class="grad-text">demo</span></h1>
+    <p class="lede">Tell us about your school, training centre or programme, and we&rsquo;ll arrange a ChungaBox demo &mdash; and talk through setup, financing and technician support.</p>
+  </header>
+
+  <section class="band" data-reveal>
+    <div class="contact-grid">
+      <form id="memberForm" class="member-form" novalidate>
+        <div class="form-row">
+          <label for="f-name">Full name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Jane Namuli" required>
+        </div>
+        <div class="form-row">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@school.ac.ug" required>
+        </div>
+        <div class="form-row">
+          <label for="f-org">Organisation</label>
+          <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="School or centre name" required>
+        </div>
+        <div class="form-row">
+          <label for="f-type">Organisation type</label>
+          <select id="f-type" name="type" required>
+            <option value="" disabled selected>Select one</option>
+            <option>Private secondary school</option>
+            <option>Private primary school</option>
+            <option>Public school</option>
+            <option>Higher institution</option>
+            <option>ICT training centre</option>
+            <option>Supplier / partner</option>
+            <option>Investor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row form-row-wide">
+          <label for="f-location">District / location</label>
+          <input type="text" id="f-location" name="location" placeholder="e.g. Kampala">
+        </div>
+        <div class="form-row form-row-wide">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="4" placeholder="Tell us about your lab, class sizes, or what you're looking for."></textarea>
+        </div>
+        <div class="form-row form-row-wide form-actions">
+          <button type="submit" class="btn btn-primary" id="formSubmitBtn">Send request <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <aside class="contact-aside">
+        <div class="aside-card">
+          <h3>Direct contact</h3>
+          <ul class="contact-list">
+            <li><span class="contact-ic"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><a href="mailto:info@thinlab.ug">info@thinlab.ug</a></li>
+            <li><span class="contact-ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><a href="tel:+256780993755">+256 780 993 755</a></li>
+            <li><span class="contact-ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span>Kampala, Uganda</span></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg></span>
+          <h3>Suppliers &amp; investors</h3>
+          <p>Interested in stocking ChungaBox or backing Thinlab&rsquo;s rollout? Use the form and select &ldquo;Supplier / partner&rdquo; or &ldquo;Investor&rdquo;.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band-leads">
+    <button type="button" id="adminToggle" class="admin-link">Team login</button>
+    <div id="leadsAdmin" class="leads-admin" hidden>
+      <div class="band-head">
+        <p class="eyebrow">Demo requests &amp; enquiries</p>
+        <h2 class="h2">Submissions</h2>
+      </div>
+      <div id="leadsTableWrap" class="table-scroll"></div>
+    </div>
+  </section>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16.8 27.4a10.6 10.6 0 1 1 8.2 3.9" stroke="#e8800c" stroke-width="5.3" stroke-linecap="round"/>
+              <path d="M15.2 33.2 29 27.4M17.5 38 30 32.6M19.8 42.8 28.8 39" stroke="#e8800c" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-word">thin<em>lab</em></span>
+        </div>
+        <p class="footer-tag">Narrow the digital divide.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#chungabox" data-nav="chungabox">ChungaBox</a>
+        <a href="#why" data-nav="why">Why Thinlab</a>
+        <a href="#contact" data-nav="contact">Request a demo</a>
+      </nav>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">thinlab</div>
+    <div class="footer-bottom">
+      <p class="footer-fine">ChungaBox is a Thinlab technology. &copy; <span id="year"></span> Thinlab.</p>
+      <p class="footer-fine footer-notes"><sup>1</sup> Thinlab estimate comparing ChungaBox acquisition, power and maintenance costs to a traditional multi-PC lab and N-Computing setup. <sup>2</sup> DFID Uganda country profile, July 2018.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
